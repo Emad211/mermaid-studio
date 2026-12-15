@@ -74,6 +74,10 @@ test('/sw.js is served fresh with a precache list that the server can fully answ
   for (const required of [
     '/editor',
     '/api/meta',
+    '/vendor/iconify/logos/icons.json',
+    '/vendor/iconify/mdi/icons.json',
+    '/vendor/iconify/fa6-solid/icons.json',
+    '/vendor/iconify/fa6-brands/icons.json',
     '/manifest.webmanifest',
     '/icons/icon-512.png',
     '/js/app.js?v=',
@@ -218,6 +222,24 @@ test('installed editor opens and renders diagrams with the server gone', { timeo
     const svg = document.querySelector('#stage')?.shadowRoot?.querySelector('svg');
     return Boolean(svg && svg.textContent.includes('سهم'));
   }, { timeout: 30_000 });
+
+  // Icon packs load lazily on first use, so an icon diagram never rendered
+  // online still finds its pack offline.
+  const iconWarnings = [];
+  page.on('console', (message) => {
+    if (/icon pack/i.test(message.text())) iconWarnings.push(message.text());
+  });
+  assert.equal(await page.evaluate(async () => (await fetch('/vendor/iconify/logos/icons.json')).ok), true);
+  await page.evaluate(() => {
+    document.querySelector('.CodeMirror').CodeMirror.setValue(
+      'architecture-beta\n  group cloud(logos:aws)[Cloud]\n  service api(logos:aws-lambda)[API] in cloud'
+    );
+  });
+  await page.waitForFunction(() => {
+    const svg = document.querySelector('#stage')?.shadowRoot?.querySelector('svg');
+    return Boolean(svg && svg.textContent.includes('API'));
+  }, { timeout: 30_000 });
+  assert.deepEqual(iconWarnings, []);
 
   const offline = await page.evaluate(async () => {
     const { serverRender, OFFLINE_EXPORT_MESSAGE, serializeSvg } = await import('/js/exporter.js');

@@ -33,6 +33,8 @@ const ALWAYS = [
   '/icons/apple-touch-icon.png',
 ];
 const MERMAID_CHUNKS = 'chunks/mermaid.esm.min';
+// Keep in step with ICON_PACKS in public/js/mermaid-runtime.js.
+export const ICON_PACKS = ['logos', 'mdi', 'fa6-solid', 'fa6-brands'];
 const MAX_CSS_DEPTH = 4;
 
 const CLEANUP_WORKER = `// Offline support is switched off on this server (PWA_ENABLED=false).
@@ -148,6 +150,9 @@ export function createPwa({ publicDir, nodeModules, build, mermaidVersion, edito
     } catch {
       // Without Mermaid's chunks the editor cannot render anyway.
     }
+    // Icon packs load lazily when a diagram first uses an icon, which may be
+    // offline, so every pack the editor registers is cached at install time.
+    for (const name of ICON_PACKS) urls.add(`/vendor/iconify/${name}/icons.json`);
     return [...urls].filter((url) => url === '/editor' || url === '/api/meta' || fileFor(url));
   }
 
