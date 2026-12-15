@@ -73,6 +73,7 @@ test('/sw.js is served fresh with a precache list that the server can fully answ
   const urls = precacheList(source);
   for (const required of [
     '/editor',
+    '/api/meta',
     '/manifest.webmanifest',
     '/icons/icon-512.png',
     '/js/app.js?v=',
@@ -88,7 +89,7 @@ test('/sw.js is served fresh with a precache list that the server can fully answ
   assert.ok(urls.filter((url) => url.includes('/chunks/mermaid.esm.min/')).length > 20, 'all Mermaid diagram chunks are kept offline');
   assert.equal(new Set(urls).size, urls.length, 'no duplicates');
   for (const url of urls) {
-    assert.doesNotMatch(url, /^\/(api|admin|ads|headless)\b/, `${url} must never be cached`);
+    if (url !== '/api/meta') assert.doesNotMatch(url, /^\/(api|admin|ads|headless)\b/, `${url} must never be cached`);
     assert.doesNotMatch(url, /\.map(\?|$)/);
     assert.doesNotMatch(url, /%V%|%MERMAID_V%/);
   }
@@ -206,6 +207,8 @@ test('installed editor opens and renders diagrams with the server gone', { timeo
   await page.waitForSelector('.CodeMirror', { timeout: 30_000 });
   await page.waitForFunction(() => Boolean(document.querySelector('#stage')?.shadowRoot?.querySelector('svg')), { timeout: 30_000 });
   assert.match(await page.$eval('#type-chip', (element) => element.textContent), /فلوچارت/);
+  // Samples come from /api/meta, cached when the worker installed on the first visit.
+  await page.waitForFunction(() => document.querySelectorAll('#examples-select option').length > 3, { timeout: 30_000 });
 
   // A diagram type that was never opened online still renders: its chunk was precached.
   await page.evaluate(() => {

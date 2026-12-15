@@ -22,6 +22,9 @@ export const PWA_SCRIPT_PATTERN = /[ \t]*<script\b[^>]*\bsrc="\/js\/pwa\.js[^"]*
 const STATIC_PREFIXES = ['/js/', '/css/', '/vendor/', '/vendor-build/', '/icons/'];
 const ALWAYS = [
   '/editor',
+  // Samples and options for the editor's pickers; fetched before the worker
+  // controls the first visit, so it has to be cached at install time.
+  '/api/meta',
   '/manifest.webmanifest',
   '/logo.svg',
   '/icons/icon-192.png',
@@ -145,7 +148,7 @@ export function createPwa({ publicDir, nodeModules, build, mermaidVersion, edito
     } catch {
       // Without Mermaid's chunks the editor cannot render anyway.
     }
-    return [...urls].filter((url) => url === '/editor' || fileFor(url));
+    return [...urls].filter((url) => url === '/editor' || url === '/api/meta' || fileFor(url));
   }
 
   function serviceWorkerSource() {

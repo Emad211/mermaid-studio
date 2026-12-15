@@ -14,7 +14,8 @@
  *   • Editor files (/js, /css, /vendor, /vendor-build, /icons, logo,
  *     manifest): cache first. Their URLs carry the release version, so a new
  *     release fetches new copies and the old cache is deleted on activate.
- *   • /api/meta: network first with a cached copy, so samples load offline.
+ *   • /api/meta: precached, then network first with a cached copy, so the
+ *     sample picker is filled offline even after a single online visit.
  *   • Everything else (other /api routes, /admin, /ads, other origins,
  *     non-GET requests) is left to the browser untouched.
  */
