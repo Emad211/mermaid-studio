@@ -9,6 +9,7 @@
     <title>نمودارا | ادیتور حرفه‌ای Mermaid</title>
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="/vendor/codemirror/lib/codemirror.css" />
     <link rel="stylesheet" href="/vendor/katex/katex.min.css" />
     <link rel="stylesheet" href="/css/styles.css?v=%V%" />
@@ -53,6 +54,7 @@
         <button id="btn-svg" class="btn ghost" title="دانلود سریع SVG">SVG</button>
         <button id="btn-png" class="btn ghost" title="دانلود سریع PNG">PNG</button>
         <button id="btn-copy" class="btn ghost" title="کپی کد SVG">کپی</button>
+        <button id="btn-install" class="icon-btn wide" type="button" title="نصب نمودارا به‌شکل برنامه روی این دستگاه" hidden>نصب برنامه</button>
         <button id="app-theme-toggle" class="icon-btn" title="تغییر پوسته رابط">☾</button>
       </div>
     </header>
@@ -265,5 +267,6 @@
     <script type="module" src="/js/app.js?v=%V%"></script>
     <script type="module" src="/js/editor-experience.js?v=%V%"></script>
     <script type="module" src="/js/editor-ads.js?v=%V%"></script>
+    <script type="module" src="/js/pwa.js?v=%V%"></script>
   </body>
 </html>

@@ -257,6 +257,9 @@ input:focus {
   font-size: 12px;
   font-weight: 600;
 }
+.icon-btn[hidden] {
+  display: none;
+}
 
 /* --------------------------------------------------------- workspace */
 

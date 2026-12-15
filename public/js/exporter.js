@@ -20,6 +20,8 @@ const BACKGROUNDS = {
 
 const MAX_RASTER_PIXELS = 64_000_000;
 
+export const OFFLINE_EXPORT_MESSAGE = 'این خروجی به سرور نیاز دارد و الان اتصال برقرار نیست. خروجی SVG و PNG بدون اینترنت هم کار می‌کند.';
+
 function triggerDownload(blob, filename) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -49,11 +51,16 @@ export async function copySvgText(svgEl) {
 
 /** Server-side render → Blob. `opts` is forwarded to /api/render. */
 export async function serverRender(opts) {
-  const res = await fetch('/api/render', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(opts),
-  });
+  let res;
+  try {
+    res = await fetch('/api/render', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(opts),
+    });
+  } catch {
+    throw new Error(OFFLINE_EXPORT_MESSAGE);
+  }
   if (!res.ok) {
     let msg = `خروجی سرور ناموفق بود (${res.status})`;
     try {
