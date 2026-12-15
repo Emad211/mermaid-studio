@@ -386,22 +386,21 @@ xychart
           <div class="template-actions"><a class="button button-primary" href="/editor#code=u%3AeyJjb2RlIjoidGltZWxpbmVcbiAgdGl0bGUgUm9hZG1hcCDZhdit2LXZiNmEINux27TbsNu1XG4gIHNlY3Rpb24g2qnYtNmBXG4gICAg2KjZh9in2LEgOiDZhdi12KfYrdio2Ycg2KjYpyDaqdin2LHYqNix2KfZhlxuICAgICAgICAgOiDYqti52LHbjNmBINmF2LPYptmE2YfigIzZh9in24wg2KfZiNmE2YjbjNiq4oCM2K_Yp9ixXG4gIHNlY3Rpb24g2LPYp9iu2KpcbiAgICDYqtin2KjYs9iq2KfZhiA6INmG2LPYrtmH2ZQg2KLYstmF2KfbjNi024xcbiAgICAgICAgICAgIDog2LPZhtis2LQg2LHZgdiq2KfYsSDYp9iz2KrZgdin2K_Zh1xuICBzZWN0aW9uINix2LTYr1xuICAgINm-2KfbjNuM2LIgOiDar9iy2KfYsdi04oCM2q_bjNix24wg2KrbjNmF24xcbiAgICAgICAgICA6INio2YfYqNmI2K8gb25ib2FyZGluZ1xuICBzZWN0aW9uINiq2KvYqNuM2KpcbiAgICDYstmF2LPYqtin2YYgOiDYqNmH24zZhtmH4oCM2LPYp9iy24wg2LnZhdmE2qnYsdivXG4gICAgICAgICAgICA6INio2KfYstio24zZhtuMIHJvYWRtYXAg2LPYp9mEINio2LnYryIsInRoZW1lIjoiZGVmYXVsdCIsImxheW91dCI6ImRhZ3JlIiwiYmFja2dyb3VuZCI6IndoaXRlIiwiY29uZmlnIjoiIiwiY3NzIjoiIn0">ویرایش قالب</a><a class="button button-secondary" href="/learn/timeline-mermaid">آموزش</a></div>
         </article>
         <article id="template-content-release-kanban" class="template-card" data-id="content-release-kanban" data-template-id="content-release-kanban">
-          <div class="template-card-head"><div><h3>برد کانبان انتشار محتوا</h3><p>قالب فارسی برای مدیریت Snapshot فرصت، تولید، بازبینی فنی و انتشار مقاله، آموزش و قالب Mermaid.</p></div><span class="template-badge">کانبان</span></div>
+          <div class="template-card-head"><div><h3>برد کانبان انتشار محتوا</h3><p>قالب فارسی برای نمایش فرصت، آماده‌سازی، تولید، بازبینی فنی و انتشار محتوا با task metadata قابل ویرایش.</p></div><span class="template-badge">کانبان</span></div>
           <pre class="template-code"><code>kanban
   opportunities[فرصت‌ها]
     topic[انتخاب موضوع]@{ ticket: SEO-201, priority: &#39;High&#39; }
-  ready[آماده]
-    brief[Brief و intent تأییدشده]@{ assigned: &#39;تحریریه&#39; }
-  doing[در حال تولید — حداکثر ۲]
-    article[نگارش مقاله]@{ ticket: SEO-203, assigned: &#39;نویسنده&#39;, priority: &#39;High&#39; }
-    tutorial[ساخت آموزش]@{ ticket: SEO-204, assigned: &#39;نویسنده&#39; }
+  ready[آماده تولید]
+    brief[تدوین Brief]@{ assigned: &#39;تحریریه&#39; }
+    article[نوشتن مقاله]@{ ticket: SEO-203, assigned: &#39;تحریریه&#39;, priority: &#39;High&#39; }
+    tutorial[نوشتن آموزش]@{ ticket: SEO-204, assigned: &#39;تحریریه&#39; }
   review[بازبینی]
-    render[رندر مثال‌ها]@{ assigned: &#39;CI&#39; }
-    seo[کنترل canonical و schema]@{ assigned: &#39;CI&#39;, priority: &#39;Very High&#39; }
+    render[تست رندر]@{ assigned: &#39;CI&#39; }
+    seo[بازبینی SEO و canonical]@{ assigned: &#39;CI&#39;, priority: &#39;Very High&#39; }
   done[منتشرشده]
-    live[بررسی URL زنده]</code></pre>
+    live[انتشار URL]</code></pre>
           <nav class="template-related" aria-label="مطالب مرتبط"><a href="/learn/kanban-mermaid">آموزش مرتبط</a><a href="/articles/kanban-vs-gantt-for-team-work">مقالهٔ مرتبط</a></nav>
-          <div class="template-actions"><a class="button button-primary" href="/editor#code=u%3AeyJjb2RlIjoia2FuYmFuXG4gIG9wcG9ydHVuaXRpZXNb2YHYsdi12KrigIzZh9inXVxuICAgIHRvcGljW9in2YbYqtiu2KfYqCDZhdmI2LbZiNi5XUB7IHRpY2tldDogU0VPLTIwMSwgcHJpb3JpdHk6ICdIaWdoJyB9XG4gIHJlYWR5W9ii2YXYp9iv2YddXG4gICAgYnJpZWZbQnJpZWYg2YggaW50ZW50INiq2KPbjNuM2K_YtNiv2YddQHsgYXNzaWduZWQ6ICfYqtit2LHbjNix24zZhycgfVxuICBkb2luZ1vYr9ixINit2KfZhCDYqtmI2YTbjNivIOKAlCDYrdiv2Kfaqdir2LEg27JdXG4gICAgYXJ0aWNsZVvZhtqv2KfYsdi0INmF2YLYp9mE2YddQHsgdGlja2V0OiBTRU8tMjAzLCBhc3NpZ25lZDogJ9mG2YjbjNiz2YbYr9mHJywgcHJpb3JpdHk6ICdIaWdoJyB9XG4gICAgdHV0b3JpYWxb2LPYp9iu2Kog2KLZhdmI2LLYtF1AeyB0aWNrZXQ6IFNFTy0yMDQsIGFzc2lnbmVkOiAn2YbZiNuM2LPZhtiv2YcnIH1cbiAgcmV2aWV3W9io2KfYstio24zZhtuMXVxuICAgIHJlbmRlclvYsdmG2K_YsSDZhdir2KfZhOKAjNmH2KddQHsgYXNzaWduZWQ6ICdDSScgfVxuICAgIHNlb1vaqdmG2KrYsdmEIGNhbm9uaWNhbCDZiCBzY2hlbWFdQHsgYXNzaWduZWQ6ICdDSScsIHByaW9yaXR5OiAnVmVyeSBIaWdoJyB9XG4gIGRvbmVb2YXZhtiq2LTYsdi02K_Zh11cbiAgICBsaXZlW9io2LHYsdiz24wgVVJMINiy2YbYr9mHXSIsInRoZW1lIjoiZGVmYXVsdCIsImxheW91dCI6ImRhZ3JlIiwiYmFja2dyb3VuZCI6IndoaXRlIiwiY29uZmlnIjoiIiwiY3NzIjoiIn0">ویرایش قالب</a><a class="button button-secondary" href="/learn/kanban-mermaid">آموزش</a></div>
+          <div class="template-actions"><a class="button button-primary" href="/editor#code=u%3AeyJjb2RlIjoia2FuYmFuXG4gIG9wcG9ydHVuaXRpZXNb2YHYsdi12KrigIzZh9inXVxuICAgIHRvcGljW9in2YbYqtiu2KfYqCDZhdmI2LbZiNi5XUB7IHRpY2tldDogU0VPLTIwMSwgcHJpb3JpdHk6ICdIaWdoJyB9XG4gIHJlYWR5W9ii2YXYp9iv2Ycg2KrZiNmE24zYr11cbiAgICBicmllZlvYqtiv2YjbjNmGIEJyaWVmXUB7IGFzc2lnbmVkOiAn2KrYrdix24zYsduM2YcnIH1cbiAgICBhcnRpY2xlW9mG2YjYtNiq2YYg2YXZgtin2YTZh11AeyB0aWNrZXQ6IFNFTy0yMDMsIGFzc2lnbmVkOiAn2KrYrdix24zYsduM2YcnLCBwcmlvcml0eTogJ0hpZ2gnIH1cbiAgICB0dXRvcmlhbFvZhtmI2LTYqtmGINii2YXZiNiy2LRdQHsgdGlja2V0OiBTRU8tMjA0LCBhc3NpZ25lZDogJ9iq2K3YsduM2LHbjNmHJyB9XG4gIHJldmlld1vYqNin2LLYqNuM2YbbjF1cbiAgICByZW5kZXJb2KrYs9iqINix2YbYr9ixXUB7IGFzc2lnbmVkOiAnQ0knIH1cbiAgICBzZW9b2KjYp9iy2KjbjNmG24wgU0VPINmIIGNhbm9uaWNhbF1AeyBhc3NpZ25lZDogJ0NJJywgcHJpb3JpdHk6ICdWZXJ5IEhpZ2gnIH1cbiAgZG9uZVvZhdmG2KrYtNix2LTYr9mHXVxuICAgIGxpdmVb2KfZhtiq2LTYp9ixIFVSTF0iLCJ0aGVtZSI6ImRlZmF1bHQiLCJsYXlvdXQiOiJkYWdyZSIsImJhY2tncm91bmQiOiJ3aGl0ZSIsImNvbmZpZyI6IiIsImNzcyI6IiJ9">ویرایش قالب</a><a class="button button-secondary" href="/learn/kanban-mermaid">آموزش</a></div>
         </article>
         <article id="template-gitflow-release" class="template-card" data-id="gitflow-release" data-template-id="gitflow-release">
           <div class="template-card-head"><div><h3>Git Flow برای feature، release و hotfix</h3><p>قالب GitGraph قابل ویرایش برای feature، develop، release، Tag نسخه و hotfix؛ مناسب مستند Branching Strategy و onboarding تیم.</p></div><span class="template-badge">Git و انتشار</span></div>
