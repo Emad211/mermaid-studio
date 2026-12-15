@@ -70,7 +70,7 @@ For Hamravesh/Darkube production, use [`docs/HAMRAVESH_DEPLOY_FA.md`](docs/HAMRA
 
 ## Requirements
 
-- **Node.js ≥ 18** (tested on Node 20)
+- **Node.js ≥ 22.12** (tested on Node 24; required by Puppeteer 26)
 - ~150 MB for the Chromium Puppeteer downloads on `npm install` (needed for raster/PDF
   export; the GUI live preview works without it).
 

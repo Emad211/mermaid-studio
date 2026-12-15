@@ -26,7 +26,7 @@
   "keywords": ["mermaid", "diagram", "flowchart", "uml", "persian", "farsi", "cli", "gui", "svg", "png", "webp", "pdf", "renderer", "offline", "local-first", "privacy", "analytics", "seo", "admin-dashboard", "search-console", "indexnow", "technical-seo", "revenue-analytics", "docker-compose", "local-development", "editorial-workflow", "content-brief", "ad-revenue", "command-palette", "diagram-as-code", "editor-ads", "cross-origin-isolation", "ad-viewability", "launch-readiness"],
   "author": "Emad211",
   "license": "MIT",
-  "engines": {"node": ">=18"},
+  "engines": {"node": ">=22.12.0"},
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
     "@fontsource-variable/vazirmatn": "^5.2.8",
