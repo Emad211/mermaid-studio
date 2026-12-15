@@ -41,6 +41,7 @@ import { contentInventory } from './content-registry.js';
 import { buildContentOperations } from './content-operations.js';
 import { applySiteShell } from './site-shell.js';
 import { applyAdminShell } from './admin-shell.js';
+import { createPwa, SERVICE_WORKER_PATH } from './pwa.js';
 import {
   canonicalRedirect,
   enhanceHtml,
@@ -363,6 +364,15 @@ export function createApp({ environment = process.env, logger = console } = {}) 
   app.locals.seo = state.seo;
   app.locals.adminStore = state.adminStore;
   app.locals.environment = environment;
+  const pwa = createPwa({
+    publicDir: PUBLIC_DIR,
+    nodeModules: NODE_MODULES,
+    build: BUILD,
+    mermaidVersion: MERMAID_VERSION,
+    editorHtmlPath: EDITOR_HTML,
+    environment,
+  });
+  app.locals.pwa = pwa;
 
   if (envBoolean(environment, 'TRUST_PROXY')) app.set('trust proxy', 1);
   app.use(securityHeaders(environment));
@@ -713,7 +723,8 @@ export function createApp({ environment = process.env, logger = console } = {}) 
   app.get('/', (req, res) => sendHtml(req, res, LANDING_HTML, { pathname: '/' }, state));
   app.get('/editor', (req, res) => {
     const rollout = editorAdRollout(req, res, advertisingConfig(environment), environment);
-    return sendHtml(req, res, EDITOR_HTML, { pathname: '/editor', editorAdsEligible: rollout.eligible }, state);
+    const source = pwa.editorSource(fs.readFileSync(EDITOR_HTML, 'utf8'));
+    return sendHtmlSource(req, res, source, { pathname: '/editor', editorAdsEligible: rollout.eligible }, state);
   });
   app.get('/templates', (req, res) => sendHtml(req, res, TEMPLATES_HTML, { pathname: '/templates' }, state));
   app.get('/learn', (req, res) => sendHtml(req, res, LEARN_HTML, { pathname: '/learn' }, state));
@@ -737,6 +748,17 @@ export function createApp({ environment = process.env, logger = console } = {}) 
     if (!xml) return res.status(404).type('text/plain').send('SITE_URL is not configured.');
     res.setHeader('Cache-Control', 'public, max-age=3600');
     return res.type('application/xml').send(xml);
+  });
+  app.get(SERVICE_WORKER_PATH, (_req, res, next) => {
+    try {
+      const source = pwa.serviceWorkerSource();
+      res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache, max-age=0');
+      res.setHeader('Service-Worker-Allowed', '/');
+      res.send(source);
+    } catch (error) {
+      next(error);
+    }
   });
   app.get('/robots.txt', (_req, res) => res.type('text/plain').send(robotsTxt(state.seo)));
   app.get('/llms.txt', (_req, res) => res.type('text/plain').send(llmsTxt(state.seo)));

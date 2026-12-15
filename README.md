@@ -26,6 +26,7 @@ node bin/cli.js render diagram.mmd -o out.png
 - **خط فرمان**: یک فایل، چند فایل، گلاب بازگشتی (`**`)، پوشه، stdin، استخراج از Markdown،
   حالت `--watch`، اجرای موازی، و دستورهای `validate` / `info` / `init`.
 - همه‌چیز **آفلاین و محلی**.
+- **نصب به‌شکل برنامه**: ادیتور را یک‌بار در مرورگر باز کنید و «نصب برنامه» را بزنید؛ بعد از آن بدون خط فرمان و حتی بدون اینترنت باز می‌شود (خروجی PDF هنوز به سرور نیاز دارد).
 
 ---
 
@@ -108,6 +109,23 @@ node bin/cli.js serve --no-open
 | **Settings drawer** | live **Config (JSON)** editor (themeVariables, per-diagram options) and **Custom CSS** |
 | **Power features** | icon packs, ELK layout, KaTeX math — all rendered inline |
 | **Quality of life** | light/dark UI, persistent state, keyboard shortcuts (`?` for help) |
+
+### Install as an app (works offline)
+
+You don't need the command line every day. Open the editor (`/editor`) once in
+Chrome, Edge or another Chromium browser and use **نصب برنامه** in the toolbar
+(or the install icon in the address bar). On Android choose *Add to Home screen*;
+on iPhone and iPad use Safari's *Share → Add to Home Screen*.
+
+The installed app opens in its own window and keeps working with no internet and
+no running server: live preview for every diagram type, ELK layout, SVG / PNG /
+JPG / WebP export, open and save. PDF export still needs the server.
+
+A service worker (`/sw.js`) keeps the editor's files on the device. Its cache is
+versioned from the release and the files themselves, so a new release is picked
+up on the next visit. Set `PWA_ENABLED=false` to switch it off; browsers that
+installed it earlier then remove its cache and unregister it. After changing
+`public/logo.svg`, run `npm run icons` to regenerate the PNG icons.
 
 ### Keyboard shortcuts
 
